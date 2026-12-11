@@ -374,7 +374,7 @@ export async function checkDomainHealth(env: Env, settings: AppSettings, domainI
     conflicts = [];
   }
   const health: DomainHealth = { items, conflicts, checkedAt: Date.now() };
-  const status = items.some((i) => i.status === 'error') ? 'error' : routingOk ? 'active' : d.status;
+  const status = routingOk ? 'active' : items.some((i) => i.status === 'error') ? 'error' : d.status;
   await run(env.DB, 'UPDATE domains SET health = ?, health_checked_at = ?, status = ? WHERE id = ?', JSON.stringify(health), health.checkedAt, status, d.id);
   return health;
 }
