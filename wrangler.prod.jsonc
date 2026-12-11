@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "openinbox-prod",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "mail.sekilas.web.id",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "openinbox-prod",
+      "migrations_dir": "src/worker/db/migrations"
+    }
+  ],
+  "triggers": {
+    "crons": ["* * * * *", "17 3 * * *"]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true
+}
